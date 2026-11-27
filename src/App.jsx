@@ -15,11 +15,12 @@ import Background from './sections/Background';
 import Contact from './sections/Contact';
 import Experience from './sections/Experience';
 import Hero from './sections/Hero';
+import OpenSource from './sections/OpenSource';
 import Projects from './sections/Projects';
 import Skills from './sections/Skills';
 import './App.css';
 
-const LINKS = chapters.filter((c) => c.id !== 'intro');
+const LINKS = chapters.filter((c) => c.id !== 'intro' && c.header !== false);
 const FIRST = {};
 screens.forEach((s, i) => {
   if (!(s.group in FIRST)) FIRST[s.group] = i;
@@ -111,6 +112,7 @@ export default function App() {
           if (s.kind === 'about') return wrap(i, <About reduced={reduced} />);
           if (s.kind === 'experience') return wrap(i, <Experience />, 'screen--tight');
           if (s.kind === 'projects') return wrap(i, <Projects onOpen={open} />, 'screen--tight');
+          if (s.kind === 'opensource') return wrap(i, <OpenSource />, 'screen--tight');
           if (s.kind === 'background') return wrap(i, <Background />, 'screen--tight');
           if (s.kind === 'skills') return wrap(i, <Skills />, 'screen--tight');
           if (s.kind === 'contact') return wrap(i, <Contact />);

@@ -123,6 +123,40 @@ export const certifications = [
   { title: 'Linux Administration', issuer: 'Independent study' },
 ];
 
+export const openSource = {
+  intro: 'I look for security bugs in open-source projects, reproduce each one before I report it, and send the fix.',
+  steps: [
+    { title: 'Read', text: 'I read the code the way an attacker would, starting where it trusts input: local servers, file and archive handling, anything that writes logs.' },
+    { title: 'Reproduce', text: 'I prove each bug on a running copy, then run the same test against the fix to show it no longer works.' },
+    { title: 'Report', text: 'Sensitive findings go to the maintainers privately. Everything else goes as a fix they can merge.' },
+  ],
+  lists: [
+    {
+      group: 'Where I look',
+      items: [
+        'AI and inference tooling',
+        'MCP servers and agent frameworks',
+        'Security product SDKs and integrations',
+        'Web and CMS plugins',
+        'Package managers and developer tools',
+        'Cloud infrastructure tooling',
+      ],
+    },
+    {
+      group: 'What I find',
+      items: [
+        'Cross-site scripting and missing output escaping',
+        'Request forgery and missing permission checks',
+        'DNS rebinding and missing Host and Origin checks on local servers',
+        'Path traversal in file and archive handling',
+        'Secrets in debug logs and command output',
+        'Missing authentication between services',
+      ],
+    },
+  ],
+  outcome: 'Several of the fixes are merged upstream.',
+};
+
 export const skills = [
   { group: 'Languages', items: ['Go', 'Python', 'JavaScript', 'SQL', 'Shell'] },
   { group: 'AI and agents', items: ['MCP', 'LLM APIs (Anthropic, OpenAI, Bedrock, Foundry)', 'Tool calling', 'Embeddings and pgvector', 'Langfuse'] },
@@ -137,6 +171,7 @@ export const chapters = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'opensource', label: 'Open source', header: false },
   { id: 'background', label: 'Background' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
@@ -179,7 +214,8 @@ export const screens = [
     title: 'Sandbox Runner.',
     text: 'The last piece of the product reproduces a security finding in a throwaway container pinned to a specific commit. During the proof the container has no network and holds no credentials, and afterwards only approved hosts can be reached.',
   },
-  { id: 'background', group: 'background', kind: 'background', g: 8.3 },
-  { id: 'skills', group: 'skills', kind: 'skills', g: 8.3 },
-  { id: 'contact', group: 'contact', kind: 'contact', g: 9.3 },
+  { id: 'opensource', group: 'opensource', kind: 'opensource', g: 8.3 },
+  { id: 'background', group: 'background', kind: 'background', g: 9.3 },
+  { id: 'skills', group: 'skills', kind: 'skills', g: 9.3 },
+  { id: 'contact', group: 'contact', kind: 'contact', g: 10.3 },
 ];

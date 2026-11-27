@@ -109,6 +109,7 @@ const STAGES = [
   { form: 'sealed', shift: 1, o: 0.85, tilt: 0, rock: 0, still: 0, radius: 5.5, pad: 0 },
   SKY,
   SKY,
+  SKY,
 ];
 
 const STAGE = { connect: [4, 4], gateway: [6, 6] };
