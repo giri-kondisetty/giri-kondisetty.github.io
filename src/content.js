@@ -17,7 +17,7 @@ const yearsSince = (date) => Math.floor((Date.now() - date.getTime()) / (365.25 
 export const about = {
   paragraphs: [
     'I am a security software engineer. I have built security products since 2019, from endpoint detection to cloud security and, now, AI assistants, and I hold an MS in Computer Science from Boston University.',
-    'Outside work I build my own product, end to end: connectors to the platforms it queries, an AI agent, and a gateway that every model call goes through.',
+    'Outside work I build my own product, end to end: connectors to the platforms it queries, an AI agent, and a gateway that every model call goes through. I also find and fix security bugs in open-source projects.',
     'I am originally from Andhra Pradesh, India. I like software that is simple to check and honest about what it could not see.',
   ],
   stats: [
