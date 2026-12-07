@@ -72,7 +72,7 @@ export default function Nav({ theme, onToggle, active, onJump, links, menu }) {
             Résumé
           </a>
         ) : (
-          <a className="btn btn--solid btn--sm nav__cta" href="#contact" onClick={(e) => go(e, 'contact')}>
+          <a className={`btn ${active === 'contact' ? 'btn--ghost' : 'btn--solid'} btn--sm nav__cta`} href="#contact" onClick={(e) => go(e, 'contact')}>
             Get in touch
           </a>
         )}

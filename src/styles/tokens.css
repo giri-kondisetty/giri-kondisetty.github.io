@@ -1,3 +1,4 @@
+/* Breakpoints: phone 520, mobile 760, tablet 980, desktop 1100 (also in App.jsx, useScene.js and Scene.js), rail 1180; heights 860, 800, 760, 700. */
 :root {
   --serif: 'Instrument Serif', 'Times New Roman', serif;
   --sans: 'Inter Tight Variable', system-ui, sans-serif;
@@ -8,6 +9,16 @@
   --nav-clear: 76px;
   --screen-gap: clamp(20px, 3.2vh, 36px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 0.2s;
+  --t-base: 0.3s;
+  --t-slow: 0.6s;
+  --live: #22c55e;
+  --photo-ink: #fff;
+  --photo-navy: #061226;
+  --photo-deep: #0b1a30;
+  --photo-sky: #1c4f86;
+  --photo-mist: #cfe5ff;
+  --photo-italic: #e3efff;
 }
 
 :root,
@@ -16,12 +27,13 @@
   --bg: #f2efe9;
   --ink: #101114;
   --muted: #565962;
+  --ink-soft: rgba(16, 17, 20, 0.8);
   --line: rgba(16, 17, 20, 0.14);
-  --card: rgba(252, 250, 246, 0.8);
+  --control-line: rgba(16, 17, 20, 0.52);
+  --card: rgba(252, 250, 246, 0.9);
   --chip: rgba(16, 17, 20, 0.06);
   --accent: #3434f0;
   --hot: #ff4d2e;
-  --hot-ink: #b32c13;
   --on-accent: #ffffff;
   --shadow: 0 40px 70px -36px rgba(20, 23, 58, 0.4);
   --grain: 0.55;
@@ -32,14 +44,15 @@
   --bg: #07080c;
   --ink: #eceef5;
   --muted: #9296a6;
+  --ink-soft: rgba(236, 238, 245, 0.8);
   --line: rgba(236, 238, 245, 0.14);
-  --card: rgba(16, 18, 28, 0.74);
+  --control-line: rgba(236, 238, 245, 0.4);
+  --card: rgba(30, 33, 48, 0.9);
   --chip: rgba(236, 238, 245, 0.07);
   --accent: #9d9dff;
   --hot: #ff8a6b;
-  --hot-ink: #ff8a6b;
   --on-accent: #07080c;
-  --shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  --shadow: 0 40px 80px -30px rgba(2, 3, 14, 0.8);
   --grain: 0.18;
 }
 

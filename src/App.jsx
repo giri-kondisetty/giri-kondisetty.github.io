@@ -41,11 +41,12 @@ export default function App() {
   const [gl] = useState(webglAvailable);
   const wide = useMinWidth(1100);
   const snap = wide && !reduced;
+  const scene = gl && !reduced;
   const canvas = useRef(null);
   const labels = useRef(null);
   const [current, setCurrent] = useState(0);
   const screen = screens[current];
-  const ready = useScene({ canvasRef: canvas, labelsRef: labels, enabled: gl && !reduced, theme, screen });
+  const ready = useScene({ canvasRef: canvas, labelsRef: labels, enabled: scene, theme, screen });
 
   useEffect(() => {
     if (!snap) return undefined;
@@ -106,7 +107,7 @@ export default function App() {
       <ProgressBar />
       <Nav theme={theme} onToggle={toggleTheme} active={screen.group} onJump={jump} links={LINKS} menu={chapters} />
       <Rail active={screen.group} onJump={jump} items={chapters} />
-      <main id="main" tabIndex={-1} className="page">
+      <main id="main" tabIndex={-1} className={`page ${scene ? '' : 'page--still'}`}>
         {screens.map((s, i) => {
           if (s.kind === 'hero') return wrap(i, <Hero onJump={jump} />);
           if (s.kind === 'about') return wrap(i, <About reduced={reduced} />);

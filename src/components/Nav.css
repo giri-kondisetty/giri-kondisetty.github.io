@@ -19,6 +19,8 @@
 
 .nav__brand {
   display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
   white-space: nowrap;
   align-items: center;
   gap: 12px;
@@ -50,13 +52,18 @@
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.9062rem;
-  transition: color 0.25s ease, background-color 0.25s ease;
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
 
 .nav__links a:hover,
 .nav__links a.is-active {
   color: var(--ink);
   background: var(--chip);
+}
+
+.nav__links a:active,
+.menu a:active {
+  background: var(--line);
 }
 
 .nav__actions {
@@ -71,17 +78,32 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 50%;
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
-  transition: border-color 0.25s ease, transform 0.4s var(--ease);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), scale var(--t-fast) var(--ease);
 }
 
-.icon-btn:hover {
+.icon-btn--sm {
+  width: 36px;
+  height: 36px;
+}
+
+.icon-btn:hover:not(:disabled) {
   border-color: var(--ink);
-  transform: rotate(18deg);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.icon-btn:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .nav__menu {
@@ -112,7 +134,7 @@
   align-items: baseline;
   gap: 14px;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 14px;
   font-family: var(--serif);
   font-size: 1.75rem;
   line-height: 1.1;
@@ -129,7 +151,7 @@
   background: var(--chip);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .nav__links {
     display: none;
   }

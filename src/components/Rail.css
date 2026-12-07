@@ -27,7 +27,7 @@
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   opacity: 0;
   transform: translateX(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
 .rail a:hover .rail__label,
@@ -41,10 +41,11 @@
   height: 7px;
   border-radius: 50%;
   border: 1.5px solid var(--muted);
-  transition: all 0.35s var(--ease);
+  transition: height var(--t-base) var(--ease), border-radius var(--t-base) var(--ease), border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
 }
 
-.rail a.is-active {
+.rail a.is-active,
+.rail a:active {
   color: var(--ink);
 }
 
@@ -69,14 +70,14 @@
 
 :root[data-theme='dark'] .rail--photo a,
 :root[data-theme='dark'] .rail--photo a.is-active {
-  color: #fff;
+  color: var(--photo-ink);
 }
 
 :root[data-theme='dark'] .rail--photo .rail__dot {
-  border-color: rgba(255, 255, 255, 0.85);
+  border-color: color-mix(in srgb, var(--photo-ink) 85%, transparent);
 }
 
 :root[data-theme='dark'] .rail--photo a.is-active .rail__dot {
-  border-color: #fff;
-  background: #fff;
+  border-color: var(--photo-ink);
+  background: var(--photo-ink);
 }

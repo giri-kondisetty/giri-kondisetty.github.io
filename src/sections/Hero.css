@@ -37,8 +37,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  background: var(--live);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent);
   animation: ping 2.2s ease-out infinite;
 }
 
@@ -73,7 +73,7 @@
   margin-top: 26px;
   font-size: clamp(1.125rem, 1.7vw, 1.4375rem);
   line-height: 1.4;
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: var(--ink-soft);
   animation: rise 1s var(--ease) 0.9s both;
 }
 
@@ -123,7 +123,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  animation: rise 1s var(--ease) 1.5s both;
+  animation: rise 1s var(--ease) 1.35s both;
 }
 
 .scroll-cue__line {
@@ -156,10 +156,10 @@
 
 @keyframes ping {
   70% {
-    box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 9px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 
@@ -180,39 +180,6 @@
 
   .scroll-cue {
     display: none;
-  }
-}
-
-@media (max-height: 780px) and (min-width: 981px) {
-  .hero {
-    padding-top: 88px;
-  }
-
-  .hero__title {
-    font-size: clamp(3.75rem, min(11vw, 16vh), 11.5rem);
-  }
-
-  .hero__lede {
-    max-width: 46ch;
-    margin-top: 18px;
-  }
-
-  .hero__cta {
-    margin-top: 22px;
-  }
-
-  .hero__facts {
-    padding-top: 16px;
-  }
-}
-
-@media (max-width: 760px) {
-  .hero {
-    padding-top: 96px;
-  }
-
-  .hero__title {
-    font-size: 19vw;
   }
 }
 
@@ -243,18 +210,15 @@
   --h-solid-fg: var(--bg);
   --h-solid-hover: var(--accent);
   --h-solid-hover-fg: var(--on-accent);
-  --h-ghost-bg: var(--card);
-  --h-ghost-hover-bg: var(--ink);
-  --h-ghost-hover-fg: var(--bg);
   --h-italic: var(--accent);
   --h-shadow: none;
   --h-scrim:
-    linear-gradient(180deg, rgba(242, 239, 233, 0.5) 0%, rgba(242, 239, 233, 0) 22%),
-    linear-gradient(90deg, rgba(242, 239, 233, 0.8) 0%, rgba(242, 239, 233, 0.5) 34%, rgba(242, 239, 233, 0) 62%),
-    linear-gradient(270deg, rgba(242, 239, 233, 0.7) 0%, rgba(242, 239, 233, 0) 9%),
-    linear-gradient(180deg, rgba(242, 239, 233, 0) 36%, rgba(242, 239, 233, 0.7) 54%, rgba(242, 239, 233, 0.92) 68%, #f2efe9 86%);
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 50%, transparent) 0%, transparent 22%),
+    linear-gradient(90deg, color-mix(in srgb, var(--bg) 80%, transparent) 0%, color-mix(in srgb, var(--bg) 50%, transparent) 34%, transparent 62%),
+    linear-gradient(270deg, color-mix(in srgb, var(--bg) 70%, transparent) 0%, transparent 9%),
+    linear-gradient(180deg, transparent 36%, color-mix(in srgb, var(--bg) 70%, transparent) 54%, color-mix(in srgb, var(--bg) 92%, transparent) 68%, var(--bg) 86%);
   --h-scrim-narrow:
-    linear-gradient(180deg, rgba(242, 239, 233, 0.62) 0%, rgba(242, 239, 233, 0.5) 34%, rgba(242, 239, 233, 0.12) 46%, rgba(242, 239, 233, 0.88) 55%, #f2efe9 66%);
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, transparent) 0%, color-mix(in srgb, var(--bg) 50%, transparent) 34%, color-mix(in srgb, var(--bg) 12%, transparent) 46%, color-mix(in srgb, var(--bg) 88%, transparent) 55%, var(--bg) 66%);
   padding-right: var(--hero-pad);
   padding-bottom: 44px;
   padding-left: var(--hero-pad);
@@ -262,27 +226,24 @@
 }
 
 :root[data-theme='dark'] .hero {
-  --h-fg: #fff;
-  --h-soft: rgba(255, 255, 255, 0.8);
-  --h-rule: rgba(255, 255, 255, 0.4);
-  --h-glass: rgba(6, 18, 38, 0.32);
-  --h-glass-line: rgba(255, 255, 255, 0.4);
-  --h-solid-bg: #fff;
-  --h-solid-fg: #0b1a30;
-  --h-solid-hover: #cfe5ff;
-  --h-solid-hover-fg: #0b1a30;
-  --h-ghost-bg: rgba(6, 18, 38, 0.4);
-  --h-ghost-hover-bg: #fff;
-  --h-ghost-hover-fg: #0b1a30;
-  --h-italic: #e3efff;
-  --h-shadow: 0 2px 40px rgba(6, 18, 38, 0.3);
+  --h-fg: var(--photo-ink);
+  --h-soft: color-mix(in srgb, var(--photo-ink) 80%, transparent);
+  --h-rule: color-mix(in srgb, var(--photo-ink) 40%, transparent);
+  --h-glass: color-mix(in srgb, var(--photo-navy) 32%, transparent);
+  --h-glass-line: color-mix(in srgb, var(--photo-ink) 40%, transparent);
+  --h-solid-bg: var(--photo-ink);
+  --h-solid-fg: var(--photo-deep);
+  --h-solid-hover: var(--photo-mist);
+  --h-solid-hover-fg: var(--photo-deep);
+  --h-italic: var(--photo-italic);
+  --h-shadow: 0 2px 40px color-mix(in srgb, var(--photo-navy) 30%, transparent);
   --h-scrim:
-    linear-gradient(180deg, rgba(6, 18, 38, 0.42) 0%, rgba(6, 18, 38, 0) 24%),
-    linear-gradient(90deg, rgba(6, 18, 38, 0.68) 0%, rgba(6, 18, 38, 0.46) 36%, rgba(6, 18, 38, 0) 68%),
-    linear-gradient(270deg, rgba(6, 18, 38, 0.8) 0%, rgba(6, 18, 38, 0.5) 5%, rgba(6, 18, 38, 0) 14%),
-    linear-gradient(180deg, rgba(6, 18, 38, 0) 36%, rgba(6, 18, 38, 0.5) 60%, rgba(6, 18, 38, 0.86) 100%);
+    linear-gradient(180deg, color-mix(in srgb, var(--photo-navy) 42%, transparent) 0%, transparent 24%),
+    linear-gradient(90deg, color-mix(in srgb, var(--photo-navy) 68%, transparent) 0%, color-mix(in srgb, var(--photo-navy) 46%, transparent) 36%, transparent 68%),
+    linear-gradient(270deg, color-mix(in srgb, var(--photo-navy) 80%, transparent) 0%, color-mix(in srgb, var(--photo-navy) 50%, transparent) 5%, transparent 14%),
+    linear-gradient(180deg, transparent 36%, color-mix(in srgb, var(--photo-navy) 50%, transparent) 60%, color-mix(in srgb, var(--photo-navy) 86%, transparent) 100%);
   --h-scrim-narrow:
-    linear-gradient(180deg, rgba(6, 18, 38, 0.62) 0%, rgba(6, 18, 38, 0.55) 46%, rgba(6, 18, 38, 0.3) 62%, rgba(6, 18, 38, 0.88) 100%);
+    linear-gradient(180deg, color-mix(in srgb, var(--photo-navy) 62%, transparent) 0%, color-mix(in srgb, var(--photo-navy) 55%, transparent) 46%, color-mix(in srgb, var(--photo-navy) 30%, transparent) 62%, color-mix(in srgb, var(--photo-navy) 88%, transparent) 100%);
 }
 
 .hero__photo {
@@ -291,7 +252,7 @@
   z-index: 0;
   margin: 0;
   overflow: hidden;
-  background: #1c4f86;
+  background: var(--photo-sky);
 }
 
 .hero__photo img {
@@ -381,17 +342,6 @@
   color: var(--h-solid-hover-fg);
 }
 
-.hero .btn--ghost {
-  background: var(--h-ghost-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.hero .btn--ghost:hover {
-  background: var(--h-ghost-hover-bg);
-  color: var(--h-ghost-hover-fg);
-}
-
 .hero__facts {
   border-top-color: var(--h-rule);
   color: var(--h-fg);
@@ -419,6 +369,7 @@
 
 @media (max-width: 760px) {
   .hero {
+    padding-top: 96px;
     padding-bottom: 76px;
   }
 
@@ -435,7 +386,12 @@
   }
 }
 
-@media (max-height: 780px) and (min-width: 981px) {
+@media (max-height: 800px) and (min-width: 981px) {
+  .hero {
+    padding-top: 88px;
+    padding-bottom: 40px;
+  }
+
   .hero__title {
     padding-top: 12px;
     font-size: clamp(3.75rem, min(calc((100vw - 2 * var(--hero-pad)) / 4.8), 31vh), 24rem);
@@ -446,8 +402,12 @@
     margin-top: 16px;
   }
 
-  .hero {
-    padding-bottom: 40px;
+  .hero__cta {
+    margin-top: 22px;
+  }
+
+  .hero__facts {
+    padding-top: 16px;
   }
 }
 

@@ -29,7 +29,7 @@ export default function Projects({ onOpen }) {
             <p>{project.text}</p>
             <div className="pcard__links">
               {project.site && (
-                <a className="btn btn--solid btn--sm" href={project.site} target="_blank" rel="noopener" aria-label={`Visit site: ${project.title}`}>
+                <a className="btn btn--ghost btn--sm" href={project.site} target="_blank" rel="noopener" aria-label={`Visit site: ${project.title}`}>
                   Visit site
                   <Arrow />
                 </a>

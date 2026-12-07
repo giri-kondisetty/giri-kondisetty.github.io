@@ -47,9 +47,6 @@ export default function Hero({ onJump }) {
           <Magnetic className="btn btn--solid" href="#projects" onClick={(e) => onJump(e, 'projects')}>
             View projects
           </Magnetic>
-          <Magnetic className="btn btn--ghost" href="#contact" onClick={(e) => onJump(e, 'contact')}>
-            Get in touch
-          </Magnetic>
         </div>
       </div>
       <ul className="hero__facts" aria-label="Quick facts">

@@ -3,7 +3,7 @@
   margin-top: 14px;
   font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
   line-height: 1.45;
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: var(--ink-soft);
 }
 
 .steps {
@@ -38,7 +38,7 @@
   margin-top: 8px;
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   line-height: 1.5;
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: var(--ink-soft);
 }
 
 .opensource__rows {
@@ -87,5 +87,9 @@
   .steps {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .steps__item p {
+    max-width: 54ch;
   }
 }

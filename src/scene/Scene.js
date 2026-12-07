@@ -476,7 +476,7 @@ export class Scene {
     const main = at(g, STAGE.connect);
     const tenants = at(g, STAGE.gateway);
     const boost = this.themeName === 'dark' ? 1.45 : 1;
-    const dim = this.graphDim * (this.compact ? 0.4 : 1);
+    const dim = this.graphDim;
 
     const a = new Array(this.nodes.length).fill(0);
     const sizeMul = new Array(this.nodes.length).fill(1);

@@ -16,12 +16,15 @@
   font-size: clamp(2.125rem, 5.6vw, 5.25rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
-  transition: background-size 0.6s var(--ease), color 0.3s ease;
+  margin-block: -6px;
+  padding-block: 6px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat content-box;
+  transition: background-size var(--t-slow) var(--ease), color var(--t-base) var(--ease);
   overflow-wrap: anywhere;
 }
 
-.contact__mail:hover {
+.contact__mail:hover,
+.contact__mail:active {
   background-size: 100% 2px;
   color: var(--accent);
 }

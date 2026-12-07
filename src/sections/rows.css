@@ -70,6 +70,7 @@
 }
 
 .rows__item--stack dd {
+  max-width: 58ch;
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.5;

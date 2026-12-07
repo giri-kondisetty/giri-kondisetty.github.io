@@ -9,10 +9,10 @@ function Arrow({ up }) {
 export default function Pager({ current, total, onGo }) {
   return (
     <div className="pager" role="group" aria-label="Page position">
-      <button type="button" onClick={() => onGo(current - 1)} aria-label="Previous screen">
+      <button type="button" className="icon-btn icon-btn--sm" onClick={() => onGo(current - 1)} aria-label="Previous screen">
         <Arrow up />
       </button>
-      <button type="button" onClick={() => onGo(current + 1)} disabled={current === total - 1} aria-label="Next screen">
+      <button type="button" className="icon-btn icon-btn--sm" onClick={() => onGo(current + 1)} disabled={current === total - 1} aria-label="Next screen">
         <Arrow />
       </button>
     </div>

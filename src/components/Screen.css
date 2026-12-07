@@ -14,6 +14,11 @@
   padding: calc(var(--nav-clear) + var(--screen-gap)) var(--story-pad) var(--screen-gap);
 }
 
+.page--still .screen__inner {
+  grid-template-columns: minmax(0, 34rem);
+  justify-content: center;
+}
+
 .screen--plain {
   display: flex;
   flex-direction: column;
@@ -29,7 +34,7 @@
 .rise {
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity 0.6s ease calc(var(--r, 0) * 130ms), transform 0.85s var(--ease) calc(var(--r, 0) * 130ms);
+  transition: opacity var(--t-slow) var(--ease) calc(var(--r, 0) * 130ms), transform 0.85s var(--ease) calc(var(--r, 0) * 130ms);
 }
 
 .screen.is-active .rise {
@@ -50,7 +55,7 @@
   margin-top: 14px;
   font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
   line-height: 1.5;
-  color: color-mix(in srgb, var(--ink) 86%, transparent);
+  color: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,6 +110,15 @@
 
   .narr__title {
     font-size: clamp(1.75rem, 7.4vw, 2.4rem);
+  }
+
+  .page--still .screen__inner {
+    min-height: auto;
+  }
+
+  .page--still .rise {
+    opacity: 1;
+    transform: none;
   }
 
   .page .screen--plain .chapter {
