@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giri-kondisetty.github.io/sitemap.xml
