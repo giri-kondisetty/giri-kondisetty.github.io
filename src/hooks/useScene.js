@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function useScene({ canvasRef, labelsRef, enabled, theme, screen }) {
+export default function useScene({ canvasRef, enabled, theme, away }) {
   const world = useRef(null);
   const [ready, setReady] = useState(false);
 
@@ -12,7 +12,7 @@ export default function useScene({ canvasRef, labelsRef, enabled, theme, screen 
     import('../scene/Scene').then(({ Scene }) => {
       if (cancelled || !canvasRef.current) return;
       const light = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1100;
-      const instance = new Scene(canvasRef.current, { count: light ? 8000 : 22000, labelHost: labelsRef.current });
+      const instance = new Scene(canvasRef.current, { count: light ? 8000 : 22000 });
       world.current = instance;
       instance.setTheme(document.documentElement.getAttribute('data-theme') || 'light');
       instance.start();
@@ -40,15 +40,15 @@ export default function useScene({ canvasRef, labelsRef, enabled, theme, screen 
       cancelled = true;
       teardown();
     };
-  }, [enabled, canvasRef, labelsRef]);
+  }, [enabled, canvasRef]);
 
   useEffect(() => {
     world.current?.setTheme(theme);
   }, [theme, ready]);
 
   useEffect(() => {
-    world.current?.setProgress(screen.g, screen.dim);
-  }, [screen, ready]);
+    world.current?.setProgress(away ? 1 : 0);
+  }, [away, ready]);
 
   return ready;
 }

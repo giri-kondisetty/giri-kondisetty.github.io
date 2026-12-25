@@ -119,6 +119,14 @@ main:focus {
   font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
 }
 
+.kind {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 @keyframes rise {
   from {
     opacity: 0;

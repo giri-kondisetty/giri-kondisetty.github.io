@@ -14,6 +14,50 @@ export const profile = {
 const CAREER_START = new Date(2019, 5, 1);
 const yearsSince = (date) => Math.floor((Date.now() - date.getTime()) / (365.25 * 24 * 3600 * 1000));
 
+export const merged = [
+  {
+    repo: 'CrowdStrike/falconpy',
+    text: 'Path parameters refuse dot segments.',
+    fixes: [{ n: 1535, title: 'Refuse dot-segment values for path parameters' }],
+  },
+  {
+    repo: 'CrowdStrike/falcon-mcp',
+    text: 'A non-ASCII API key is answered with a 401.',
+    fixes: [{ n: 602, title: 'Return 401 for a non-ASCII API key' }],
+  },
+  {
+    repo: 'CrowdStrike/langchain-aidr',
+    text: 'The document stays out of the error message.',
+    fixes: [{ n: 13, title: "Keep the document out of the transformer's error message" }],
+  },
+  {
+    repo: 'google-labs-code/design.md',
+    text: 'The CSS export rejects token names that are not CSS identifiers.',
+    fixes: [{ n: 203, title: 'Reject css-vars token names that are not CSS identifiers' }],
+  },
+  {
+    repo: 'nutanix/libvfio-user',
+    text: 'Bounds and length checks on PCI capability access and device feature requests.',
+    fixes: [
+      { n: 933, title: 'Stop a capability access at the end of the capability' },
+      { n: 934, title: 'Check the length of device feature requests' },
+    ],
+  },
+  {
+    repo: 'JustVugg/colibri',
+    text: 'DNS rebinding, cross-site requests, attribute escaping and worker authentication.',
+    fixes: [
+      { n: 2952, title: "Keep the gateway's DNS-rebinding guard in force behind the UI proxy" },
+      { n: 2953, title: 'Let the coordinator require a shared secret to register or heartbeat a worker' },
+      { n: 2954, title: "Escape quotes in the chat page's esc(), so text cannot leave an HTML attribute" },
+      { n: 3013, title: 'Answer the page-only routes to a caller on this machine, not to any Host header' },
+      { n: 3014, title: 'Do not run a POST that a page on another site sent' },
+    ],
+  },
+];
+
+export const mergedCount = merged.reduce((sum, project) => sum + project.fixes.length, 0);
+
 export const about = {
   paragraphs: [
     'I am a security software engineer. I have built security products since 2019, from endpoint detection to cloud security and, now, AI assistants, and I hold an MS in Computer Science from Boston University.',
@@ -23,40 +67,62 @@ export const about = {
   stats: [
     { value: yearsSince(CAREER_START), suffix: '+', label: 'Years building security software' },
     { text: 'MS', label: 'Computer Science, Boston University' },
-    { text: 'Cloud', label: 'Certified on AWS, GCP and Azure' },
+    { value: mergedCount, label: 'Security fixes merged in open-source projects' },
   ],
 };
 
-export const projects = [
+export const product = {
+  id: 'jarvis',
+  kind: 'The product',
+  title: 'Jarvis',
+  text: 'Existing AI agents did not fit, so I built my own. It plans an investigation, queries the connected platforms, and stores every result so each claim in its report links back to the data behind it.',
+  site: 'https://giri-kondisetty.github.io/jarvis/',
+  film: 'jarvis',
+  filmLabel: 'Jarvis answering why a cloud bill went up 18% in a week: a summary whose figures link to the data, beside a chart of cost by day.',
+  caption: 'Recorded from the product. The company and its figures are invented.',
+};
+
+export const parts = [
   {
     id: 'connectors',
+    kind: 'What it can query',
     title: 'MCP connectors',
-    kind: 'It started here',
-    icon: 'plug',
-    text: 'A few connectors that let an AI agent query cloud, data, identity, security and business platforms the same way.',
-  },
-  {
-    id: 'jarvis',
-    title: 'Jarvis',
-    kind: 'Then my own agent',
-    icon: 'graph',
-    text: 'Existing AI agents did not fit, so I built my own.',
-    site: 'https://giri-kondisetty.github.io/jarvis/',
+    text: 'More than 50 connectors that let an AI agent query cloud, data, identity, security and business platforms the same way.',
+    logos: [
+      { file: 'aws', name: 'AWS' },
+      { file: 'google-cloud-platform', name: 'Google Cloud' },
+      { file: 'microsoft', name: 'Microsoft Azure' },
+      { file: 'snowflake', name: 'Snowflake' },
+      { file: 'github', name: 'GitHub' },
+      { file: 'okta', name: 'Okta' },
+      { file: 'datadog', name: 'Datadog' },
+      { file: 'splunk', name: 'Splunk' },
+      { file: 'crowdstrike', name: 'CrowdStrike' },
+      { file: 'kubernetes', name: 'Kubernetes' },
+      { file: 'slack', name: 'Slack' },
+      { file: 'servicenow', name: 'ServiceNow' },
+    ],
   },
   {
     id: 'gateway',
+    kind: 'Where model calls go',
     title: 'Gateway Inference',
-    kind: 'Then the model layer',
-    icon: 'route',
-    text: 'One place every model call goes through, with API keys, limits and per-organisation usage and billing.',
+    text: 'A multi-tenant API gateway with OpenAI and Anthropic compatible endpoints, streaming and tool calling. API keys, limits, usage and billing are kept per organisation.',
     site: 'https://giri-kondisetty.github.io/gateway/',
+    picture: 'gateway',
+    pictureLabel: 'The gateway called with curl through its Anthropic endpoint, with tabs for DeepSeek, Google, Mistral, OpenAI and xAI.',
   },
   {
     id: 'sandbox',
+    kind: 'Where findings are proved',
     title: 'Sandbox Runner',
-    kind: 'And a place to verify',
-    icon: 'shield',
     text: 'Reproduces a security finding in a throwaway container pinned to a commit, with no network and no credentials.',
+    proof: [
+      { name: 'Commit', value: 'pinned' },
+      { name: 'Network', value: 'off' },
+      { name: 'Credentials', value: 'none' },
+      { name: 'Finding', value: 'reproduced' },
+    ],
   },
 ];
 
@@ -120,41 +186,14 @@ export const certifications = [
   { title: 'Azure Fundamentals (AZ‑900)', issuer: 'Microsoft' },
   { title: 'Foundations of Cybersecurity', issuer: 'Google' },
   { title: 'Network Security', issuer: 'Cisco' },
-  { title: 'Linux Administration', issuer: 'Independent study' },
 ];
 
 export const openSource = {
-  intro: 'I look for security bugs in open-source projects, reproduce each one before I report it, and send the fix.',
   steps: [
     { title: 'Read', text: 'I read the code the way an attacker would, starting where it trusts input: local servers, file and archive handling, anything that writes logs.' },
     { title: 'Reproduce', text: 'I prove each bug on a running copy, then run the same test against the fix to show it no longer works.' },
     { title: 'Report', text: 'Sensitive findings go to the maintainers privately. Everything else goes as a fix they can merge.' },
   ],
-  lists: [
-    {
-      group: 'Where I look',
-      items: [
-        'AI and inference tooling',
-        'MCP servers and agent frameworks',
-        'Security product SDKs and integrations',
-        'Web and CMS plugins',
-        'Package managers and developer tools',
-        'Cloud infrastructure tooling',
-      ],
-    },
-    {
-      group: 'What I find',
-      items: [
-        'Cross-site scripting and missing output escaping',
-        'Request forgery and missing permission checks',
-        'DNS rebinding and missing Host and Origin checks on local servers',
-        'Path traversal in file and archive handling',
-        'Secrets in debug logs and command output',
-        'Missing authentication between services',
-      ],
-    },
-  ],
-  outcome: 'Several of the fixes are merged upstream.',
 };
 
 export const skills = [
@@ -178,44 +217,13 @@ export const chapters = [
 ];
 
 export const screens = [
-  { id: 'intro', group: 'intro', kind: 'hero', g: 0 },
-  { id: 'about', group: 'about', kind: 'about', g: 1.3 },
-  { id: 'experience', group: 'experience', kind: 'experience', g: 2.3 },
-  { id: 'projects', group: 'projects', kind: 'projects', g: 3.3 },
-  {
-    id: 'connectors',
-    group: 'projects',
-    kind: 'screen',
-    g: 4.3,
-    title: 'MCP connectors.',
-    text: 'The project started with a few connectors. They reach cloud, data, identity, security and business platforms, so an AI agent can query all of them in the same way.',
-  },
-  {
-    id: 'jarvis',
-    group: 'projects',
-    kind: 'screen',
-    g: 5.3,
-    title: 'Jarvis.',
-    text: 'Existing AI agents did not fit, so I built my own. It plans an investigation, queries the connected platforms, and stores every result so each claim in its report links back to the data behind it.',
-  },
-  {
-    id: 'gateway',
-    group: 'projects',
-    kind: 'screen',
-    g: 6.3,
-    title: 'Gateway Inference.',
-    text: 'A multi-tenant API gateway with OpenAI and Anthropic compatible endpoints, streaming and tool calling. Every model call goes through it, with API keys, limits and usage and billing per organisation.',
-  },
-  {
-    id: 'sandbox',
-    group: 'projects',
-    kind: 'screen',
-    g: 7.3,
-    title: 'Sandbox Runner.',
-    text: 'The last piece of the product reproduces a security finding in a throwaway container pinned to a specific commit. During the proof the container has no network and holds no credentials, and afterwards only approved hosts can be reached.',
-  },
-  { id: 'opensource', group: 'opensource', kind: 'opensource', g: 8.3 },
-  { id: 'background', group: 'background', kind: 'background', g: 9.3 },
-  { id: 'skills', group: 'skills', kind: 'skills', g: 9.3 },
-  { id: 'contact', group: 'contact', kind: 'contact', g: 10.3 },
+  { id: 'intro', group: 'intro', kind: 'hero' },
+  { id: 'about', group: 'about', kind: 'about' },
+  { id: 'experience', group: 'experience', kind: 'experience' },
+  { id: 'projects', group: 'projects', kind: 'projects' },
+  { id: 'parts', group: 'projects', kind: 'parts' },
+  { id: 'opensource', group: 'opensource', kind: 'opensource' },
+  { id: 'background', group: 'background', kind: 'background' },
+  { id: 'skills', group: 'skills', kind: 'skills' },
+  { id: 'contact', group: 'contact', kind: 'contact' },
 ];

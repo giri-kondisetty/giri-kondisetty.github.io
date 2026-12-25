@@ -1,0 +1,45 @@
+.film {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.film video,
+.film img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.film__toggle {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease);
+}
+
+.film:hover .film__toggle,
+.film__toggle:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .film__toggle {
+    opacity: 1;
+  }
+}

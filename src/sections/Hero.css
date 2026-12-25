@@ -411,6 +411,12 @@
   }
 }
 
+@media (max-height: 640px) and (min-width: 981px) {
+  .hero__title {
+    font-size: clamp(3.75rem, min(calc((100vw - 2 * var(--hero-pad)) / 4.8), 26vh), 24rem);
+  }
+}
+
 .page .scroll-cue {
   bottom: 28px;
 }
