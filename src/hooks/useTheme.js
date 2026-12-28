@@ -6,7 +6,11 @@ export default function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light');
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    const root = document.documentElement;
+    root.classList.add('theme-switch');
+    root.setAttribute('data-theme', theme);
+    root.getBoundingClientRect();
+    root.classList.remove('theme-switch');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
   }, [theme]);
 

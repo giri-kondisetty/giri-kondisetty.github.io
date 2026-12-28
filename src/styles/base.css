@@ -17,7 +17,6 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
-  transition: background-color var(--t-slow) var(--ease), color var(--t-slow) var(--ease);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -110,13 +109,28 @@ main:focus {
 .chapter {
   position: relative;
   min-height: 100svh;
-  padding: clamp(104px, 15vh, 168px) var(--gutter) clamp(72px, 10vh, 120px);
+  padding: clamp(104px, 15vh, 168px) var(--edge) clamp(72px, 10vh, 120px);
 }
 
 .body {
   max-width: 58ch;
   color: var(--ink-soft);
   font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switch *,
+.theme-switch *::before,
+.theme-switch *::after {
+  transition: none !important;
 }
 
 .kind {

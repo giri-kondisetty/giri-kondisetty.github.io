@@ -11,7 +11,6 @@
   font: 500 0.9688rem var(--sans);
   letter-spacing: -0.005em;
   white-space: nowrap;
-  cursor: pointer;
   transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease), border-color var(--t-base) var(--ease), scale var(--t-fast) var(--ease);
 }
 

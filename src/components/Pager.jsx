@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'react';
+
 function Arrow({ up }) {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -7,12 +9,22 @@ function Arrow({ up }) {
 }
 
 export default function Pager({ current, total, onGo }) {
+  const root = useRef(null);
+  const atEnd = current === total - 1;
+
+  useLayoutEffect(() => {
+    const node = root.current;
+    return () => {
+      if (node.contains(document.activeElement)) document.getElementById('main').focus({ preventScroll: true });
+    };
+  }, []);
+
   return (
-    <div className="pager" role="group" aria-label="Page position">
-      <button type="button" className="icon-btn icon-btn--sm" onClick={() => onGo(current - 1)} aria-label="Previous screen">
+    <div ref={root} className="pager" role="group" aria-label="Page position">
+      <button type="button" className="icon-btn icon-btn--sm" onClick={() => onGo(-1)} aria-label="Previous screen">
         <Arrow up />
       </button>
-      <button type="button" className="icon-btn icon-btn--sm" onClick={() => onGo(current + 1)} disabled={current === total - 1} aria-label="Next screen">
+      <button type="button" className="icon-btn icon-btn--sm" onClick={() => onGo(1)} aria-disabled={atEnd} aria-label="Next screen">
         <Arrow />
       </button>
     </div>

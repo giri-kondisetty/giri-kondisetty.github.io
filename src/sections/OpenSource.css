@@ -40,8 +40,9 @@
 
 .merged__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 4px 8px;
   padding-bottom: 10px;
 }
 

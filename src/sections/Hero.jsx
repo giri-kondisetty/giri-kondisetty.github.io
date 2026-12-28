@@ -1,5 +1,4 @@
 import { profile } from '../content';
-import Magnetic from '../components/Magnetic';
 import './Hero.css';
 
 function Letters({ text, offset = 0 }) {
@@ -44,9 +43,9 @@ export default function Hero({ onJump }) {
         </h1>
         <p className="hero__lede">{profile.summary}</p>
         <div className="hero__cta">
-          <Magnetic className="btn btn--solid" href="#projects" onClick={(e) => onJump(e, 'projects')}>
+          <a className="btn btn--solid" href="#projects" onClick={(e) => onJump(e, 'projects')}>
             View projects
-          </Magnetic>
+          </a>
         </div>
       </div>
       <ul className="hero__facts" aria-label="Quick facts">

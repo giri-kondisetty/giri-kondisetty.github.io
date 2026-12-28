@@ -10,7 +10,7 @@ const smooth = (a, b, x) => {
 const lerp = (a, b, t) => a + (b - a) * t;
 
 const STAGES = [
-  { form: 'sphere', shift: 0.7, o: 1, tilt: 0, radius: 5.1, pad: 0, wide: 0 },
+  { form: 'sphere', shift: 0.7, o: 0.5, oLight: 0.25, tilt: 0, radius: 5.1, pad: 0, wide: 0 },
   { form: 'cosmos', shift: 0, o: 0.18, oLight: 0.065, tilt: 0.88, radius: 9.5, pad: 0, wide: 1 },
 ];
 
@@ -93,7 +93,7 @@ export class Scene {
 
   setProgress(g) {
     this.target = g;
-    if (!this.primed) {
+    if (!this.primed || !this.running) {
       this.g = g;
       this.primed = true;
     }
@@ -143,10 +143,10 @@ export class Scene {
   }
 
   step(dt) {
-    this.g += (this.target - this.g) * (1 - Math.exp(-dt * 2.6));
+    this.g += (this.target - this.g) * (1 - Math.exp(-dt * 3.4));
     const t = this.time;
     const [from, to] = STAGES;
-    const blend = smooth(0.35, 1, this.g);
+    const blend = smooth(0.05, 0.9, this.g);
 
     this.pointerSmooth.lerp(this.pointer, 1 - Math.exp(-dt * 5));
     this.pointerOn += ((this.pointerActive ? 1 : 0) - this.pointerOn) * (1 - Math.exp(-dt * 6));
@@ -154,7 +154,7 @@ export class Scene {
     const u = this.particleMaterial.uniforms;
     u.uTime.value = t;
     u.uMix.value = blend;
-    const stageO = (stage) => (this.themeName === 'light' && stage.oLight !== undefined ? stage.oLight : stage.o);
+    const stageO = (stage) => (this.compact && stage === from ? 0 : this.themeName === 'light' && stage.oLight !== undefined ? stage.oLight : stage.o);
     u.uOpacity.value = lerp(stageO(from), stageO(to), blend);
     u.uMouseOn.value = this.pointerOn * 0.7;
     u.uColA.value.lerp(this.particleTheme.a, 1 - Math.exp(-dt * 5));
@@ -182,12 +182,17 @@ export class Scene {
   start() {
     if (this.running) return;
     this.running = true;
+    const u = this.particleMaterial.uniforms;
+    u.uColA.value.copy(this.particleTheme.a);
+    u.uColB.value.copy(this.particleTheme.b);
+    u.uHot.value.copy(this.particleTheme.hot);
     this.last = performance.now() / 1000;
     this.frame = requestAnimationFrame(this.tick);
   }
 
   stop() {
     this.running = false;
+    this.g = this.target;
     cancelAnimationFrame(this.frame);
   }
 

@@ -27,6 +27,19 @@ screens.forEach((s, i) => {
   if (!(s.group in FIRST)) FIRST[s.group] = i;
 });
 
+const LONGEST_GLIDE = 1500;
+
+function address(index) {
+  const url = new URL(window.location.href);
+  url.hash = index === 0 ? '' : screens[index].id;
+  return url.href;
+}
+
+function linked() {
+  const { hash } = window.location;
+  return hash ? screens.findIndex((s) => `#${s.id}` === hash) : 0;
+}
+
 function webglAvailable() {
   try {
     const probe = document.createElement('canvas');
@@ -46,6 +59,8 @@ export default function App() {
   const canvas = useRef(null);
   const [current, setCurrent] = useState(0);
   const screen = screens[current];
+  const observed = useRef(0);
+  const goal = useRef(null);
   const ready = useScene({ canvasRef: canvas, enabled: scene, theme, away: current > 0 });
 
   useEffect(() => {
@@ -67,16 +82,72 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    observed.current = current;
+    if (goal.current?.index === current) goal.current = null;
+  }, [current]);
+
+  const here = useCallback(() => {
+    const { index, at } = goal.current ?? {};
+    return performance.now() - at < LONGEST_GLIDE ? index : observed.current;
+  }, []);
+
+  // Safari throws after 100 history calls in 30 seconds, so only a screen the page rests on is written.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const url = address(here());
+      if (url !== window.location.href) window.history.replaceState(window.history.state, '', url);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [current, here]);
+
   const goTo = useCallback((index) => {
+    goal.current = { index, at: performance.now() };
     document.querySelector(`[data-screen="${index}"]`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }, [reduced]);
 
-  useStepScroll({ current, enabled: snap, goTo });
+  useEffect(() => {
+    const index = linked();
+    if (index < 1) return undefined;
+    const open = () => document.getElementById(screens[index].id).scrollIntoView({ behavior: 'instant', block: 'start' });
+    const settle = () => {
+      if (here() === index) open();
+    };
+    goal.current = { index, at: performance.now() };
+    open();
+    // Text above the screen changes height as its fonts arrive; they start loading with the first frame.
+    const frame = requestAnimationFrame(() => document.fonts.ready.then(settle));
+    return () => cancelAnimationFrame(frame);
+  }, [here]);
+
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+    const onPop = () => {
+      const index = linked();
+      if (index >= 0) goTo(index);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [goTo]);
+
+  const step = useCallback(
+    (direction) => {
+      const next = Math.min(Math.max(here() + direction, 0), screens.length - 1);
+      if (next === here()) return false;
+      goTo(next);
+      return true;
+    },
+    [here, goTo],
+  );
+
+  useStepScroll({ here, enabled: snap, goTo, step });
 
   const jump = useCallback(
     (event, id) => {
       event.preventDefault();
-      if (id in FIRST) goTo(FIRST[id]);
+      if (!(id in FIRST)) return;
+      if (address(FIRST[id]) !== window.location.href) window.history.pushState(null, '', address(FIRST[id]));
+      goTo(FIRST[id]);
     },
     [goTo],
   );
@@ -110,7 +181,7 @@ export default function App() {
           return wrap(i, <Contact />);
         })}
       </main>
-      {snap && current > 0 && <Pager current={current} total={screens.length} onGo={goTo} />}
+      {snap && current > 0 && <Pager current={current} total={screens.length} onGo={step} />}
     </>
   );
 }

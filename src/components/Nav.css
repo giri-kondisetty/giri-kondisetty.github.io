@@ -91,17 +91,17 @@
   height: 36px;
 }
 
-.icon-btn:hover:not(:disabled) {
+.icon-btn:hover:not([aria-disabled='true']) {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);
 }
 
-.icon-btn:active:not(:disabled) {
+.icon-btn:active:not([aria-disabled='true']) {
   scale: 0.94;
 }
 
-.icon-btn:disabled {
+.icon-btn[aria-disabled='true'] {
   opacity: 0.35;
   cursor: not-allowed;
 }

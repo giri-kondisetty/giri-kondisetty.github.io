@@ -34,7 +34,8 @@
 }
 
 .film:hover .film__toggle,
-.film__toggle:focus-visible {
+.film__toggle:focus-visible,
+.film__toggle.is-paused {
   opacity: 1;
 }
 

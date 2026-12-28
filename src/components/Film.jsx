@@ -32,7 +32,7 @@ export default function Film({ name, theme, reduced, label }) {
           <video key={theme} ref={video} muted loop playsInline preload="none" poster={`work/${name}-${theme}-start.jpg`} width={WIDTH} height={HEIGHT} aria-label={label}>
             <source src={`work/${name}-${theme}.mp4`} type="video/mp4" />
           </video>
-          <button type="button" className="film__toggle" onClick={() => setPaused((value) => !value)} aria-label={paused ? 'Play film' : 'Pause film'}>
+          <button type="button" className={`film__toggle ${paused ? 'is-paused' : ''}`} onClick={() => setPaused((value) => !value)} aria-label={paused ? 'Play film' : 'Pause film'}>
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
               {paused ? <path d="M4.5 2.8v10.4L13 8z" /> : <path d="M4 3h3v10H4zM9 3h3v10H9z" />}
             </svg>

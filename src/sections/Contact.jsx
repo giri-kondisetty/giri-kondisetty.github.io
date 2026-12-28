@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { profile } from '../content';
 import Arrow from '../components/Arrow';
 import Heading from '../components/Heading';
-import Magnetic from '../components/Magnetic';
 import Reveal from '../components/Reveal';
 import './Contact.css';
 
@@ -32,22 +31,25 @@ export default function Contact() {
           {profile.email}
         </a>
         <div className="contact__cta">
-          <Magnetic as="button" type="button" className="btn btn--solid" onClick={copy}>
+          <button type="button" className="btn btn--solid contact__copy" onClick={copy}>
             {copied ? 'Copied' : 'Copy email'}
-          </Magnetic>
-          <Magnetic className="btn btn--ghost" href={profile.github} target="_blank" rel="noopener">
+          </button>
+          <span className="visually-hidden" role="status">
+            {copied ? 'Copied' : ''}
+          </span>
+          <a className="btn btn--ghost" href={profile.github} target="_blank" rel="noopener">
             GitHub
             <Arrow />
-          </Magnetic>
-          <Magnetic className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noopener">
+          </a>
+          <a className="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noopener">
             LinkedIn
             <Arrow />
-          </Magnetic>
+          </a>
           {profile.resume && (
-            <Magnetic className="btn btn--ghost" href={profile.resume} target="_blank" rel="noopener">
+            <a className="btn btn--ghost" href={profile.resume} target="_blank" rel="noopener">
               Résumé
               <Arrow />
-            </Magnetic>
+            </a>
           )}
         </div>
       </Reveal>

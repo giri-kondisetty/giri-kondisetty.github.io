@@ -1,13 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { screens } from '../content';
 
-export default function useStepScroll({ current, enabled, goTo }) {
-  const currentRef = useRef(0);
-
-  useEffect(() => {
-    currentRef.current = current;
-  }, [current]);
-
+export default function useStepScroll({ here, enabled, goTo, step }) {
   useEffect(() => {
     if (!enabled) return undefined;
     const last = screens.length - 1;
@@ -22,18 +16,11 @@ export default function useStepScroll({ current, enabled, goTo }) {
     let travelled = 0;
 
     const room = (direction) => {
-      const el = document.querySelector(`[data-screen="${currentRef.current}"]`);
+      const el = document.querySelector(`[data-screen="${here()}"]`);
       if (!el) return false;
       if (el.offsetHeight <= window.innerHeight + 24) return false;
       const rect = el.getBoundingClientRect();
       return direction > 0 ? rect.bottom - window.innerHeight > 24 : -rect.top > 24;
-    };
-
-    const step = (direction) => {
-      const next = Math.min(Math.max(currentRef.current + direction, 0), last);
-      if (next === currentRef.current) return false;
-      goTo(next);
-      return true;
     };
 
     const onWheel = (event) => {
@@ -42,7 +29,7 @@ export default function useStepScroll({ current, enabled, goTo }) {
       if (!direction) return;
       const moving = performance.now() - lastStepWall < GLIDE;
       if (!moving && room(direction)) return;
-      if ((direction < 0 && currentRef.current === 0) || (direction > 0 && currentRef.current === last)) return;
+      if ((direction < 0 && here() === 0) || (direction > 0 && here() === last)) return;
       event.preventDefault();
 
       const now = event.timeStamp;
@@ -66,7 +53,6 @@ export default function useStepScroll({ current, enabled, goTo }) {
       if (step(direction)) {
         lastStep = now;
         lastStepWall = performance.now();
-        currentRef.current = Math.min(Math.max(currentRef.current + direction, 0), last);
       }
     };
 
@@ -83,9 +69,10 @@ export default function useStepScroll({ current, enabled, goTo }) {
         goTo(event.key === 'Home' ? 0 : last);
         return;
       }
-      if (!direction || room(direction)) return;
+      if (!direction) return;
+      if (performance.now() - lastStepWall >= GLIDE && room(direction)) return;
       event.preventDefault();
-      step(direction);
+      if (step(direction)) lastStepWall = performance.now();
     };
 
     window.addEventListener('wheel', onWheel, { passive: false });
@@ -94,5 +81,5 @@ export default function useStepScroll({ current, enabled, goTo }) {
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey);
     };
-  }, [goTo, enabled]);
+  }, [here, goTo, step, enabled]);
 }

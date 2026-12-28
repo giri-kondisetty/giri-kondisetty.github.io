@@ -39,6 +39,8 @@ export default function Nav({ theme, onToggle, active, onJump, links, menu }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const section = menu.find((c) => c.id === active)?.under ?? active;
+
   const go = (event, id) => {
     setOpen(false);
     onJump(event, id);
@@ -52,7 +54,7 @@ export default function Nav({ theme, onToggle, active, onJump, links, menu }) {
       </a>
       <nav className="nav__links" aria-label="Sections">
         {links.map((c) => (
-          <a key={c.id} href={`#${c.id}`} className={active === c.id ? 'is-active' : ''} onClick={(e) => go(e, c.id)}>
+          <a key={c.id} href={`#${c.id}`} className={section === c.id ? 'is-active' : ''} aria-current={section === c.id ? 'true' : undefined} onClick={(e) => go(e, c.id)}>
             {c.label}
           </a>
         ))}
@@ -89,7 +91,7 @@ export default function Nav({ theme, onToggle, active, onJump, links, menu }) {
       </div>
       <nav id="mobile-menu" className={`menu ${open ? 'is-open' : ''}`} aria-label="Menu" hidden={!open}>
         {menu.map((c, i) => (
-          <a key={c.id} href={`#${c.id}`} onClick={(e) => go(e, c.id)} className={active === c.id ? 'is-active' : ''}>
+          <a key={c.id} href={`#${c.id}`} onClick={(e) => go(e, c.id)} className={active === c.id ? 'is-active' : ''} aria-current={active === c.id ? 'true' : undefined}>
             <span>{String(i + 1).padStart(2, '0')}</span>
             {c.label}
           </a>
