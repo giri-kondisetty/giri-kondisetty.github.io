@@ -28,6 +28,20 @@
   letter-spacing: -0.01em;
 }
 
+.nav__brand,
+.nav__mark {
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.nav__brand:hover {
+  color: var(--accent);
+}
+
+.nav__brand:hover .nav__mark {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .nav__mark {
   display: grid;
   place-items: center;

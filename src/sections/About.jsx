@@ -1,5 +1,4 @@
 import { about } from '../content';
-import Counter from '../components/Counter';
 import Heading from '../components/Heading';
 import Portrait from '../components/Portrait';
 import Reveal from '../components/Reveal';
@@ -24,7 +23,7 @@ export default function About({ reduced }) {
           <ul className="stats">
             {about.stats.map((stat, i) => (
               <Reveal as="li" key={stat.label} delay={100 + i * 90}>
-                <strong>{stat.text ?? <Counter value={stat.value} suffix={stat.suffix} />}</strong>
+                <strong>{stat.text ?? `${stat.value}${stat.suffix ?? ''}`}</strong>
                 <span>{stat.label}</span>
               </Reveal>
             ))}

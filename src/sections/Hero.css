@@ -357,6 +357,11 @@
 
 .hero .scroll-cue {
   color: var(--h-soft);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.hero .scroll-cue:hover {
+  color: var(--accent);
 }
 
 .hero .scroll-cue__line {
